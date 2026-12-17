@@ -1,6 +1,8 @@
 @font-face {
   font-family: StarPanda;
-  src: url("fonts/StarPandaKidsBeta2.1.otf") format("opentype");
+  /* Use the author's pinned release without redistributing the font. */
+  src: url("https://raw.githubusercontent.com/cyberinkflow/StarPandaKidsFonts/1934d8585394d1f0b7b148f25696c121679ef725/StarPandaKidsBeta2.1.otf") format("opentype"),
+       url("fonts/StarPandaKidsBeta2.1.otf") format("opentype");
   font-display: swap;
 }
 :root {
