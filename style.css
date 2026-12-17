@@ -57,7 +57,12 @@ button:disabled {opacity:.6}
   }
 }
 #help {margin-left:auto}
-.landing {background:#d6d6d4}
+.landing {background:#d6d6d6;isolation:isolate}
+.landing::before {
+  content:"";position:fixed;inset:-4px;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#e8e8e8 0 2px,#d6d6d6 2px 6px);
+  filter:url(#coverEdge);
+}
 .landing main {display:block;text-align:center}
 .intro small {letter-spacing:.28em;font-size:20px}
 .intro h1 {transform:rotate(-2deg);margin:6px auto 14px}
@@ -66,7 +71,8 @@ button:disabled {opacity:.6}
 .intro label {display:flex;align-items:center;gap:12px}
 input {font:inherit;color:inherit;background:transparent;border:none;border-bottom:2px solid;width:10em;min-width:0;text-align:center;filter:url(#ink)}
 .intro button {font-size:24px;font-weight:bold;color:var(--accent);padding:13px 37px;gap:24px}
-.intro button::before {background:var(--paper);border-color:var(--paper)}
+.intro .primary {color:white}
+.intro .primary::before {background:#232323;border-color:#232323}
 main {display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
 figure {margin:0;text-align:center}
 figcaption {margin-top:12px;font-size:25px;overflow-wrap:anywhere}
