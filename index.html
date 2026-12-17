@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跟未來（的焦慮）說再見</title>
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="portraitInk" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="13" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="5.4" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="rough"><feTurbulence baseFrequency=".52" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="coverEdge"><feTurbulence baseFrequency=".52" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.25" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="fine"><feTurbulence baseFrequency=".62" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.65" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".085 .13" numOctaves="3" seed="15" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="sticker"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="outline"/><feFlood flood-color="white"/><feComposite in2="outline" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+<header>
+<button class="plain" id="back" hidden><span>回首頁</span></button>
+
+<button class="plain" id="help"><span>遊戲說明</span></button>
+</header>
+<main></main>
+<dialog id="guide"><form method="dialog">
+<h2>遊戲說明</h2>
+<p>先填上你的<mark>名字</mark>，也可以用暱稱。接著挑選<mark>膚色、五官和髮型</mark>，或按「隨機」試試不同組合。</p>
+<p>從 50 款<mark>配件</mark>中挑一款，再調整色相、飽和度和明暗，幫角色<mark>上色</mark>。</p>
+<p>領證時就會揭曉職業！記得按「<mark>下載證照</mark>」，把這次的自己存成圖片。</p>
+<p>證照會自動收進這個瀏覽器的「<mark>未來圖鑑</mark>」，下一位玩家也能看到喔！</p>
+<button class="primary">知道了</button>
+</form></dialog>
+<dialog id="detail"></dialog>
+<script src="extras.js"></script>
+<script src="portrait.js"></script>
+<script src="game.js"></script>
+</html>

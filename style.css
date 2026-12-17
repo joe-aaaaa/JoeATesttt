@@ -1,0 +1,160 @@
+@font-face {
+  font-family: StarPanda;
+  src: url("fonts/StarPandaKidsBeta2.1.otf") format("opentype");
+  font-display: swap;
+}
+:root {
+  --accent: #393939;
+  --paper: #fff5e3;
+  color: #232323;
+  background: var(--paper);
+  font: 20px/1.55 StarPanda, "Kaiti TC", KaiTi, serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; min-height:100svh; display:flex; flex-direction:column}
+header,main {width:min(1040px,91%); margin-inline:auto}
+header {display:flex; padding:18px 0}
+main {margin-block:auto; padding:15px 0 75px}
+h1,h2,p {margin:0; text-wrap:pretty}
+h1,h2 {line-height:1.35; text-wrap:balance}
+h1 {font-size:clamp(32px,5vw,60px); outline:none}
+h2 {font-size:28px}
+small,strong,#count {color:var(--accent)}
+svg {display:block}
+button {
+  cursor:pointer; position:relative; isolation:isolate; background:transparent;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  font:inherit; color:var(--accent); border:0; min-height:46px; padding:11px 25px;
+}
+button:not(.plain)::before,.locked::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  border:2px solid var(--accent); filter:url(#ink);
+  border-radius:32px 39px 30px 35px / 57% 49% 55% 48%;
+  transform: rotate(-.55deg);
+}
+button:nth-child(even)::before {transform:rotate(.45deg)}
+.primary {color:var(--paper)}
+.primary::before {background:var(--accent)}
+.plain {padding:6px 9px}
+.plain svg {stroke:currentColor; stroke-width:2; fill:none; stroke-linejoin:round}
+.forward::after,#back::before {
+  content:""; width:36px; height:20px; flex:none; background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cpath d='M3 12Q18 9 36 11M24 3Q30 9 37 11L25 19' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.8'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:url(#ink);
+}
+#back::before {transform:rotate(180deg)}
+button:disabled {opacity:.6}
+@media (hover:hover) {
+  button:hover {transform:rotate(-1deg) translateY(-2px)}
+}
+.plain span {position:relative}
+@media (any-hover:hover) {
+  .plain:hover span::after {
+    content:""; position:absolute; inset:auto 0 -3px; height:6px;
+    background:currentColor;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3Q3 -1 6 3T12 3' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
+  }
+}
+#help {margin-left:auto}
+.landing {background:#d6d6d4}
+.landing main {display:block;text-align:center}
+.intro small {letter-spacing:.28em;font-size:20px}
+.intro h1 {transform:rotate(-2deg);margin:6px auto 14px}
+.intro > svg {width:min(100%,560px);margin:0 auto 20px;filter:url(#coverEdge)}
+.intro form {display:grid;gap:18px;justify-items:center}
+.intro label {display:flex;align-items:center;gap:12px}
+input {font:inherit;color:inherit;background:transparent;border:none;border-bottom:2px solid;width:10em;min-width:0;text-align:center;filter:url(#ink)}
+.intro button {font-size:24px;font-weight:bold;color:var(--accent);padding:13px 37px;gap:24px}
+.intro button::before {background:var(--paper);border-color:var(--paper)}
+main {display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
+figure {margin:0;text-align:center}
+figcaption {margin-top:12px;font-size:25px;overflow-wrap:anywhere}
+section {min-width:0}
+.row,nav {display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 18px}
+.row:last-child {margin:24px 0 0}
+.row button {padding:8px 20px}
+nav button {padding:5px;flex:1;font-size:18px}
+nav [aria-pressed=true] {color:var(--paper)}
+nav [aria-pressed=true]::before {background:var(--accent)}
+.grid {display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid button {padding:6px;display:grid;grid-template-columns:100%;gap:0;font-size:16px;line-height:1.15;min-width:0}
+.grid button::before {border-radius:14px 17px 12px 16px}
+.grid [aria-pressed=true]::before {background:#d9d6cd;border:3px solid}
+.grid svg {display:block;width:100%;aspect-ratio:1;min-height:0}
+input[type=range] {display:block;appearance:none;width:100%;height:20px;border:2px solid;border-radius:18px;margin:12px 0 25px;accent-color:#333}
+input::-webkit-slider-thumb {appearance:none;width:26px;height:30px;background:var(--paper);border:3px solid;border-radius:12px}
+dialog {background:transparent;border:none;color:#232323;padding:8px;width:min(95%,460px)}
+dialog::backdrop {background:#191919b8}
+dialog form {isolation:isolate;position:relative;padding:26px}
+dialog form::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);border:3px solid;border-radius:22px;filter:url(#ink)}
+dialog p {margin:14px 0}
+dialog button {margin:auto}
+#detail {width:min(99%,770px);max-width:none}
+#detail img {width:100%;display:block}
+#detail .row button {color:var(--paper)}
+#detail button::before {border-color:var(--paper)}
+#detail .primary::before {border-color:var(--accent)}
+@media(max-width:760px){
+ header {padding:8px 0}
+ main {display:block;max-width:480px;padding:8px 0 35px}
+ figure {width:min(60vw,28svh);margin:0 auto 12px}
+ figcaption {font-size:19px;margin-top:4px}
+ .intro h1 {font-size:42px}
+ .intro label {font-size:18px}
+ .row,nav {gap:4px;margin:4px 0 12px}
+ .row button {padding:7px 11px;font-size:17px}
+ h2 {font-size:24px}
+ nav button {font-size:clamp(13px,3.7vw,17px);padding:3px 0;min-height:38px}
+ .grid {gap:6px}
+ .grid button {font-size:clamp(10px,3vw,14px);padding:5px 2px}
+ .grid button::before {border-radius:9px 12px 10px 11px}
+ .grid button {aspect-ratio:1}
+ #detail .row button {font-size:clamp(14px,4vw,19px);padding:8px}
+}
+#detail .row button:not(.primary)::before {background:#4a4845}
+#detail .row button.primary {color:white}
+#detail .primary::before {background:#242424;border-color:#242424}
+@media(max-width:760px){
+}
+.grid button {aspect-ratio:1;filter:url(#ink)} .grid button::before {filter:none}
+.intro h1 {font-size:clamp(26px,6.6vw,62px);margin:0 auto 24px}
+.intro h1 span {font-size:.72em;color:#555}
+.intro p {font-size:clamp(16px,3.9vw,21px);margin-bottom:18px}
+#detail {width:min(99%,740px,88svh);max-height:98svh}
+#detail .row {margin:10px auto;gap:4px;justify-content:center}
+#detail .row button {font-size:clamp(14px,3.6vw,19px);padding:6px clamp(7px,2vw,18px);min-height:40px;margin:0}
+.intro .book {margin:12px auto 0;font-size:20px;font-weight:400;gap:10px;padding:6px}
+.album {grid-column:1/-1;text-align:center;max-width:900px;width:100%;margin:auto}
+.album h1 {transform:rotate(-2deg)}
+.album p {margin:12px 0 25px}
+.album>button {margin:20px auto}
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards button {display:grid;grid-template-columns:1fr auto;text-align:left;padding:14px;gap:8px;min-width:0}
+.cards button::before {border-radius:16px 22px 15px 19px}
+.cards svg {grid-column:1/-1;width:100%;border-radius:10px;filter:url(#rough)}
+.cards b {overflow-wrap:anywhere;line-height:1.25}
+.cards span {background:var(--accent);color:var(--paper);border-radius:8px;padding:3px 9px;font-size:16px;filter:url(#ink)}
+#detail .row {flex-wrap:wrap;gap:9px}
+#detail p {color:var(--paper)}
+@media(max-width:760px){
+ .cards {grid-template-columns:repeat(2,1fr);gap:12px}
+ .cards button {padding:9px;font-size:16px;gap:5px}
+ .cards span {font-size:13px;padding:3px 5px}
+}
+#guide mark {color:inherit;background:none;position:relative;display:inline-block}
+#guide mark::before {
+  content:"";position:absolute;inset:47% -.08em 9%;z-index:-1;
+  background:#d7d7d5;border-radius:6% 3% 7% 4% / 29% 35% 24% 40%;
+  transform:rotate(-1deg);filter:url(#rough)
+}
+#guide p:nth-child(odd) mark::before {transform:rotate(1deg)}
+.portrait-frame {position:relative;isolation:isolate}
+.portrait-frame svg {width:100%;border-radius:5% 4% 6% 4%;}
+.portrait-frame::after {
+ content:"";position:absolute;inset:-2px;pointer-events:none;
+ border:4px solid #232323;border-radius:5% 4% 6% 4%;
+ filter:url(#rough) url(#ink)
+}
+.pager {display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px}
+.pager button {font-size:16px;min-height:36px;padding:4px 14px}
