@@ -29,7 +29,7 @@ button {
   display:flex; align-items:center; justify-content:center; gap:12px;
   font:inherit; color:var(--accent); border:0; min-height:46px; padding:11px 25px;
 }
-button:not(.plain)::before,.locked::before {
+button:not(.plain)::before,.landing :is(#help,#book)::before,.locked::before {
   content:""; position:absolute; inset:0; z-index:-1;
   border:2px solid var(--accent); filter:url(#ink);
   border-radius:32px 39px 30px 35px / 57% 49% 55% 48%;
@@ -62,7 +62,7 @@ button:disabled {opacity:.6}
 .landing {background:#d6d6d6;isolation:isolate}
 .landing::before {
   content:"";position:fixed;inset:-4px;z-index:-1;pointer-events:none;
-  background:repeating-linear-gradient(90deg,#e8e8e8 0 2px,#d6d6d6 2px 6px);
+  background:repeating-linear-gradient(90deg,#e8e8e8 0 2px,#d6d6d6 2px 5px);
   filter:url(#coverEdge);
 }
 .landing main {display:block;text-align:center}
@@ -70,14 +70,24 @@ button:disabled {opacity:.6}
 .intro h1 {transform:rotate(-2deg);margin:6px auto 14px}
 .intro > svg {width:min(100%,560px);margin:0 auto 20px;filter:url(#coverEdge)}
 .intro form {display:grid;gap:18px;justify-items:center}
-.intro label {display:flex;align-items:center;gap:12px}
+.landing :is(#help,#book) {color:#232323;padding:7px 21px}
+.landing :is(#help,#book)::before {background:white;border-color:#232323}
+.landing :is(#help,#book) span::after {content:none}
+.intro input, figcaption {
+  width:min(100%,280px);background:white;border:2px solid #232323;
+  border-radius:28px 32px 29px 31px;padding:9px 18px;
+  filter:url(#ink);
+}
+.intro input {font-size:21px;font-weight:400}
+.intro input::placeholder {color:#68645e;opacity:1}
+.intro input:focus {background:#fffdf6;outline:2px dashed #333;outline-offset:4px}
 input {font:inherit;color:inherit;background:transparent;border:none;border-bottom:2px solid;width:10em;min-width:0;text-align:center;filter:url(#ink)}
 .intro button {font-size:24px;font-weight:bold;color:var(--accent);padding:13px 37px;gap:24px}
 .intro .primary {color:white}
 .intro .primary::before {background:#232323;border-color:#232323}
 main {display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
 figure {margin:0;text-align:center}
-figcaption {margin-top:12px;font-size:25px;overflow-wrap:anywhere}
+figcaption {margin:16px auto 0;font-size:38px;line-height:1.25;font-weight:bold;overflow-wrap:anywhere;text-wrap:balance}
 section {min-width:0}
 .row,nav {display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 18px}
 .row:last-child {margin:24px 0 0}
@@ -107,9 +117,9 @@ dialog button {margin:auto}
  header {padding:8px 0}
  main {display:block;max-width:480px;padding:8px 0 35px}
  figure {width:min(60vw,28svh);margin:0 auto 12px}
- figcaption {font-size:19px;margin-top:4px}
+ figcaption {font-size:30px;margin-top:14px}
  .intro h1 {font-size:42px}
- .intro label {font-size:18px}
+
  .row,nav {gap:4px;margin:4px 0 12px}
  .row button {padding:7px 11px;font-size:17px}
  h2 {font-size:24px}
@@ -132,7 +142,11 @@ dialog button {margin:auto}
 #detail {width:min(99%,740px,88svh);max-height:98svh}
 #detail .row {margin:10px auto;gap:4px;justify-content:center}
 #detail .row button {font-size:clamp(14px,3.6vw,19px);padding:6px clamp(7px,2vw,18px);min-height:40px;margin:0}
-.intro .book {margin:12px auto 0;font-size:20px;font-weight:400;gap:10px;padding:6px}
+body:not(.landing) #book {display:none}
+.landing #book {margin-left:12px;gap:6px}
+@media(max-width:400px){
+ .landing :is(#help,#book) {padding-inline:13px;font-size:18px}
+}
 .album {grid-column:1/-1;text-align:center;max-width:900px;width:100%;margin:auto}
 .album h1 {transform:rotate(-2deg)}
 .album p {margin:12px 0 25px}

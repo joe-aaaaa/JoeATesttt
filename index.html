@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laterland</title>
@@ -21,6 +22,8 @@
 <meta name="twitter:description" content="不用急著選一輩子，今天先試著當一天的⋯⋯">
 <meta name="twitter:image" content="https://laterland-beige.vercel.app/icons/avatar.png">
 <link rel="stylesheet" href="style.css">
+</head>
+<body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <filter id="portraitInk" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="13" result="grain"/>
@@ -36,6 +39,7 @@
 <button class="plain" id="back" hidden><span>回首頁</span></button>
 
 <button class="plain" id="help"><span>遊戲說明</span></button>
+<button class="plain" id="book"><span>未來圖鑑</span></button>
 </header>
 <main></main>
 <dialog id="guide"><form method="dialog">
@@ -50,4 +54,5 @@
 <script src="extras.js"></script>
 <script src="portrait.js"></script>
 <script src="game.js"></script>
+</body>
 </html>

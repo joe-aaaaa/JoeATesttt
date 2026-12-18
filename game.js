@@ -60,6 +60,7 @@ function accessory(i){
 }
 const detail=document.querySelector('#detail')
 const back=document.querySelector('#back')
+document.querySelector('#book').onclick=()=>showAlbum()
 document.querySelector('#help').onclick=()=>document.querySelector('#guide').showModal()
 function restart(){
  viewing=null;stage=category=job=0;choices.fill(0);player=serial='';hue=215;sat=68;light=0
@@ -95,7 +96,7 @@ function draw(keepPage=false){
  const panel=main.querySelector('section')
  if(!stage){
  main.querySelector('figure').remove();panel.className='intro'
- panel.innerHTML=`<h1>跟未來<span>（的焦慮）</span>說再見</h1><p>什麼都想試的時候，不用急著選一輩子。<br>今天，先試著當一天的⋯⋯</p>${cover()}<form><label>你的名字<input maxlength="16" required placeholder="輸入名字或暱稱" autocomplete="off"></label><button class="primary forward">試試看</button></form>${btn('<svg width="28" viewBox="0 0 32 26"><path d="M16 6Q9 1 2 4L3 22Q9 20 16 24Q24 20 30 22L29 4Q23 2 16 6V23M6 9L11 10M6 13L11 14M21 9L25 8"/></svg><span>未來圖鑑</span>','album','class="plain book"')}`
+ panel.innerHTML=`<h1>跟未來<span>（的焦慮）</span>說再見</h1><p>什麼都想試的時候，不用急著選一輩子。<br>今天，先試著當一天的⋯⋯</p>${cover()}<form><input aria-label="你的名字" maxlength="16" required placeholder="輸入名字或暱稱" autocomplete="off"><button class="primary forward">試試看</button></form>`
  const input=panel.querySelector('input')
  input.value=player
  input.oninput=()=>input.setCustomValidity('')
