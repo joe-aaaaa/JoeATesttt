@@ -44,6 +44,7 @@ function thumb(k,i){
  const box=['37 62 320 320','98 154 125 100','127 181 68 68','97 136 130 86','70 149 222 187','113 202 96 92']
  if(k===6)return svg(portrait([...choices.slice(0,6),i],-1))
  if(k===4&&i===9)return '無'
+ if(k===4&&[16,17,21].includes(i))return svg(group(feature(k,i)),i===16?'108 181 108 108':i===17?'118 251 88 88':'76 182 178 178')
  return svg(group(feature(k,i)),box[k])
 }
 function accessory(i){

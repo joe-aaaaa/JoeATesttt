@@ -27,13 +27,18 @@ function extraFeature(k,i){
  return pair(at(i<17?p(lines[i],i>=4&&i<=6?d:'none',[9,13,15].includes(i)?8:3.6):[o(-7,0,4)+o(5,0,4),o(0,0,7,4)+o(-14,1,2),o(0,0,14,3)][i-17],156,180))
  }
  if(k===4){
+ // Cheek options 17, 18 and 22 use the whole face instead of mirrored cheeks.
+ const whiskers=p('M186 233C177 222 165 240 154 230Q151 226 155 224C142 222 147 245 166 243Q178 243 186 235C201 249 231 243 226 226Q224 222 219 224C231 238 208 233 202 230Q191 226 186 233Z',d,1)
+ if(i===6)return at(whiskers,0,-3)
+ if(i===7)return p('M157 275Q171 282 184 276Q199 281 218 273Q215 300 188 315L188 308L180 314Q158 302 157 275Z',d,2)+p('M172 286l5 9m23 -11 -5 11','none',3).replace('<path','<path stroke="'+b+'"')
+ if(i===11)return p('M116 241Q126 259 158 269Q183 279 207 269Q246 254 269 230Q266 287 221 302Q180 322 143 296Q116 280 116 241Z',tone(38),4)+p('M130 262l5 9m8 0 4 10m12 -3 3 10m15 -4 1 10m17 -11 -2 10m19 -14 -4 10m19 -17 -5 10m20 -20 -6 10m17 -20 -4 7','none',3)
  const cloud=o(0,0,20,14,b)
  const dots=o(-10,-2,2.5)+o(0,3,3)+o(10,-2,2.5)
  const petal=Array.from({length:5},(_,n)=>group(o(0,-9,6,8,b,2),'rotate('+n*72+')')).join('')+o(0,0,5,5,w)
  return pair(at([cloud+dots,cloud+shine,cloud+p('M-9 5l4 -10m3 10 4 -10m3 10 4 -10','none',2),
- petal,o(-10,0,8,8,b)+o(10,0,8,8,b),o(0,0,18,13,'none',3),p('M-15 -6l30 12','none',9),
- p('M-18 7l36 -14','none',9),p('M-16 0q6 -11 12 0t12 0t10 0','none',3),cross,
- p('M0 -15Q-24 13 0 13Q24 13 0 -15Z',b,2),p('M-15 -9h30v18h-30Z',b,2)+cross,
+ petal,o(-10,0,8,8,b)+o(10,0,8,8,b),o(0,0,18,13,'none',3),null,
+ null,p('M-16 0q6 -11 12 0t12 0t10 0','none',3),cross,
+ p('M0 -15Q-24 13 0 13Q24 13 0 -15Z',b,2),null,
  p('M0 -16L4 -5L17 -4L7 4L10 15L0 9L-10 15L-7 4L-17 -4L-4 -5Z',b,2),
  at(shine,-9,-5)+star(11,6,.45),dots+at(dots,2,9),p('M-17 3Q0 22 17 -9Q0 6 -17 3',b,2),
  o(0,0,10,19,b),o(0,0,19,9,b)+heart,p('M-14 6q14 -25 28 0m-19 1q5 -11 10 0','none',3),o(0,0,18,15,b)+o(0,0,10,8,w)][i],130,250))
